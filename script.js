@@ -37,6 +37,14 @@ function limpar(){
 
 function toggleTheme(){
   document.body.classList.toggle("light");
+
+  const btn = document.querySelector(".theme-btn");
+
+  if(document.body.classList.contains("light")){
+    btn.innerText = "☀️";
+  }else{
+    btn.innerText = "🌙";
+  }
 }
 
 function exportarPDF(){

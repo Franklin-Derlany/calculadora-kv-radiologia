@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora Kv Radiologia</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="top-bar">
+      <h1>Calculadora Kv</h1>
+      <button onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div class="card">
+
+      <label>Espessura (cm)</label>
+      <input type="number" id="espessura">
+
+      <label>Protocolo</label>
+      <select id="protocolo">
+        <option value="30">Adulto (30)</option>
+        <option value="25">Pediátrico (25)</option>
+      </select>
+
+      <button onclick="calcular()">Calcular</button>
+      <button class="clear" onclick="limpar()">Limpar</button>
+      <button class="pdf" onclick="exportarPDF()">Exportar PDF</button>
+
+      <div class="display">
+        <p>Espessura: <span id="outEsp">-</span></p>
+        <p>Constante: <span id="outConst">30</span></p>
+        <p>KV: <span id="outKv">-</span></p>
+      </div>
+
+    </div>
+
+    <h2>Histórico</h2>
+    <div id="historico"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
